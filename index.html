@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="ja" class="size-medium">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天中殺の過ごし方と時期 - MAISON KANA</title>
+<style>
+/* ==========================================
+   1. デザインシステムと基本変数（色など）の定義
+   ========================================== */
+:root {
+  /* くすみローズ（ヒーロー・ヘッダー部分用） */
+  --rose-hero: #8E5663;
+  --rose-hero2: #A56F7A;
+  
+  /* ローズゴールド（全体のメインアクセントカラー） */
+  --rose: #B76E79;
+  --rose-deep: #834C58;
+  --rose-soft: #E6C2C8;
+  
+  /* シャンパンゴールド（枠線や飾り、金縁用） */
+  --champ: #BE9A57;
+  --champ-2: #D8BE8E;
+  --champ-br: #EFDBB0;
+  
+  /* アイボリー（背景やカードのベースカラー） */
+  --ivory: #FCF6F1;
+  --ivory-2: #F5E9DF;
+  --ivory-edge: #ECDACE;
+  
+  /* 文字色 */
+  --body: #6E5860;
+}
+
+/* ==========================================
+   2. 文字サイズ切り替え用クラス（単位: rem で連動させます）
+   ==========================================
+   JavaScriptを使って<html>要素のクラスを切り替えることで、
+   基本フォントサイズ（13px, 15px, 18px）を切り替えます。
+   子要素のフォントサイズをすべて rem 単位で指定することで、
+   基本サイズに合わせてページ全体の文字が一括で綺麗に変更されます。 */
+html.size-small { font-size: 13px; }
+html.size-medium { font-size: 15px; }
+html.size-large { font-size: 18px; }
+
+/* ==========================================
+   3. 基本となるリセットスタイルとレイアウト
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* スクロールをなめらかにします */
+}
+
+body {
+  font-family: "Noto Sans JP", "Noto Serif JP", sans-serif;
+  color: var(--body);
+  /* 背景を温かみのある薄いピンクベージュにし、画面で見やすくします */
+  background: #f7ede6;
+  /* ページの上下左右に適切な余白を設け、画面が狭くなっても窮屈に見えないようにします */
+  padding: 50px 15px;
+  line-height: 1.6;
+}
+
+/* ページ全体をまとめる中央寄せのコンテナ */
+.app-container {
+  max-width: 780px; /* パソコン画面で間延びしないよう、最大幅を780pxに制限します */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 35px; /* 1枚目のカードと2枚目のカードの間にゆったりとした間隔を作ります */
+}
+
+/* ==========================================
+   4. 文字サイズ変更ボタン（画面右上固定）
+   ========================================== */
+.font-size-selector {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000; /* 常に最前面に表示されるようにします */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(252, 246, 241, 0.95); /* アイボリーカラーを95%の不透明度で重ねます */
+  border: 1px solid var(--champ-2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  box-shadow: 0 4px 15px rgba(131, 76, 88, 0.12); /* 柔らかい影を付けて浮き上がらせます */
+}
+
+.selector-label {
+  font-size: 0.73rem; /* 11px相当 */
+  font-weight: bold;
+  color: var(--rose-deep);
+  margin-right: 4px;
+  font-family: sans-serif;
+}
+
+/* 丸いボタンのデザイン */
+.size-btn {
+  background: none;
+  border: 1px solid var(--champ-2);
+  color: var(--body);
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%; /* ボタンを丸くします */
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.size-btn:hover {
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+}
+
+.size-btn.active {
+  background: var(--rose-hero);
+  color: #ffffff;
+  border-color: var(--rose-hero);
+}
+
+/* ボタンの中の「A」の文字サイズを直接変更し、直感的に伝わるようにします */
+#btn-small { font-size: 10px; }
+#btn-medium { font-size: 14px; }
+#btn-large { font-size: 18px; }
+
+
+/* ==========================================
+   5. 美しい金枠・背景を持つカードデザイン（元A4ページ）
+   ========================================== */
+.page-card {
+  position: relative;
+  width: 100%;
+  height: auto; /* 高さはコンテンツの量に応じて自動的に伸びるようにします */
+  background: radial-gradient(125% 85% at 50% 8%, #FFFCF8 0%, var(--ivory) 48%, var(--ivory-2) 100%);
+  border-radius: 12px; /* カードの角を丸くして優しく上質なデザインにします */
+  box-shadow: 0 10px 25px rgba(131, 76, 88, 0.05); /* ページ全体の浮遊感 */
+  overflow: hidden;
+  padding: 24px; /* 金枠の外側の余白 */
+}
+
+/* 背景にあしらう微細なドット（星屑のグリッド） */
+.page-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background-image:
+    radial-gradient(1.3px 1.3px at 16% 30%, var(--champ-2) 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 22%, var(--rose-soft) 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 90% 52%, var(--champ-2) 50%, transparent 51%),
+    radial-gradient(1px 1px at 9% 64%, var(--rose-soft) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 72% 86%, var(--champ-2) 50%, transparent 51%);
+}
+
+/* デコレーション金枠（カードの枠線） */
+.frame {
+  position: absolute;
+  inset: 12px; /* カードの端から12px内側に枠線を引きます */
+  border: 1px solid var(--champ);
+  pointer-events: none;
+  border-radius: 8px;
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 2.2px;
+  border: 0.6px solid var(--champ-2);
+  border-radius: 6px;
+}
+
+/* 四隅の星飾り（SVG） */
+.cnr {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  color: var(--champ);
+  pointer-events: none;
+  z-index: 10;
+}
+.cnr.tl { top: 9px; left: 9px; } 
+.cnr.tr { top: 9px; right: 9px; transform: scaleX(-1); }
+.cnr.bl { bottom: 9px; left: 9px; transform: scaleY(-1); } 
+.cnr.br { bottom: 9px; right: 9px; transform: scale(-1,-1); }
+
+/* コンテンツを囲むインナー（高さ固定を撤廃） */
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 12px 6px;
+  z-index: 5;
+}
+
+/* ==========================================
+   6. ヒーローエリア（タイトル部分）のスタイル
+   ========================================== */
+.hero {
+  position: relative;
+  background: linear-gradient(155deg, var(--rose-hero2) 0%, var(--rose-hero) 72%);
+  color: #FBEFE9;
+  text-align: center;
+  padding: 30px 20px 35px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--champ);
+  border-radius: 6px 6px 0 0; /* 上の角のみ丸めます */
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .5;
+  background-image:
+    radial-gradient(1px 1px at 18% 30%, var(--champ-br) 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 26%, var(--champ-br) 50%, transparent 51%),
+    radial-gradient(1px 1px at 50% 70%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 60%, var(--champ-br) 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 42%, var(--champ-br) 50%, transparent 51%);
+}
+
+.hero .crest {
+  position: relative;
+  margin: 0 auto 12px;
+}
+
+.hero .eyebrow {
+  position: relative;
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.67rem; /* 10px相当 */
+  letter-spacing: .4em;
+  color: var(--champ-br);
+  margin-right: -.4em;
+  font-weight: 500;
+}
+
+.hero .htitle {
+  position: relative;
+  font-family: "Noto Serif JP", serif;
+  font-weight: 900;
+  font-size: 2.53rem; /* 38px相当 */
+  letter-spacing: .12em;
+  line-height: 1.1;
+  margin: 10px 0 0;
+  color: #FCF3EC;
+}
+
+.hero .htitle .g {
+  color: var(--champ-br);
+}
+
+.hr-rule {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.hr-rule .ln {
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champ-2));
+}
+
+.hr-rule .ln.r {
+  background: linear-gradient(90deg, var(--champ-2), transparent);
+}
+
+.hr-rule .dia {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--champ-2);
+  transform: rotate(45deg);
+}
+
+.hr-sub {
+  position: relative;
+  margin-top: 12px;
+  font-style: italic;
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.77rem; /* 11.5px相当 */
+  letter-spacing: .12em;
+  color: #F2DCE0;
+}
+
+/* ==========================================
+   7. メインコンテンツ（ボディ）のスタイル
+   ========================================== */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* 各章（セクション）の間のすきま */
+  padding: 24px 20px;
+}
+
+.sec {
+  position: relative;
+}
+
+.sec h2 {
+  font-family: "Noto Serif JP", serif;
+  color: var(--rose-deep);
+  font-weight: 900;
+  font-size: 1.2rem; /* 18px相当 */
+  letter-spacing: .05em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sec h2 .mk {
+  color: var(--rose);
+  font-size: 0.73rem; /* 11px相当 */
+}
+
+/* 章タイトルの下線（グラデーション） */
+.uline {
+  height: 1.5px;
+  width: 64px;
+  margin: 8px 0 12px;
+  background: linear-gradient(90deg, var(--champ), var(--rose-soft) 70%, transparent);
+}
+
+.sec p {
+  font-size: 0.9rem; /* 13.5px相当、基本サイズ変更で自動伸縮します */
+  line-height: 1.95; /* 読みやすいように行間を整えます */
+  color: var(--body);
+}
+
+/* 注記スタイル */
+.note {
+  font-size: 0.73rem; /* 11px相当 */
+  color: var(--rose);
+  margin-top: 6px;
+  letter-spacing: .02em;
+  font-style: italic;
+}
+
+/* 避けたほうが良いことの具体例の見出し */
+.eg-label {
+  font-family: "Noto Serif JP", serif;
+  font-style: italic;
+  color: var(--rose-deep);
+  font-size: 0.87rem; /* 13px相当 */
+  margin: 16px 0 10px;
+  letter-spacing: .08em;
+  text-align: center;
+}
+
+/* 避けたほうが良いことの選択肢（チップス） */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 通常時は3列で並べます */
+  gap: 10px 12px;
+  margin-bottom: 5px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--ivory);
+  border: 0.8px solid var(--ivory-edge);
+  border-radius: 4px;
+  padding: 9px 12px;
+  font-size: 0.83rem; /* 12.5px相当 */
+  color: var(--rose-deep);
+  font-family: "Noto Serif JP", serif;
+  box-shadow: 0 2px 5px rgba(142, 86, 99, 0.03);
+}
+
+.chip .dia {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--rose);
+  background: var(--rose-soft);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+/* イラスト（月のマーク of SVG）の配置ラッパー */
+.restwrap {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.rest {
+  width: 120px;
+  height: 80px;
+}
+
+/* ==========================================
+   8. カードリスト（2枚目の天中殺グループ）のスタイル
+   ========================================== */
+.cards {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 2px;
+  border-bottom: 0.7px solid var(--ivory-edge);
+}
+
+.card:last-child {
+  border-bottom: none; /* 一番下の線の削除 */
+}
+
+/* 丸い干支のバッジ（メダル） */
+.medal {
+  flex: none;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(130% 130% at 35% 25%, var(--rose-hero2), var(--rose-hero));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(142, 70, 80, 0.22);
+}
+
+.medal::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid var(--champ-2);
+}
+
+.medal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--champ);
+}
+
+.medal span {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 900;
+  color: var(--champ-br);
+  font-size: 1.27rem; /* 19px相当 */
+  letter-spacing: .02em;
+  line-height: 1;
+  z-index: 1;
+}
+
+.card .info {
+  flex: 1;
+}
+
+.card .ctitle {
+  font-family: "Noto Serif JP", serif;
+  color: var(--rose-deep);
+  font-weight: 900;
+  font-size: 1.07rem; /* 16px相当 */
+  letter-spacing: .03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card .ctitle .st {
+  color: var(--rose);
+  font-size: 0.73rem; /* 11px相当 */
+}
+
+/* 干支ごとのテキスト行 */
+.card .row {
+  display: flex;
+  gap: 8px;
+  font-size: 0.8rem; /* 12px相当 */
+  color: var(--body);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.card .row .lab {
+  color: var(--rose);
+  font-weight: 700;
+  flex: none;
+  font-family: "Noto Serif JP", serif;
+  width: 105px; /* ラベルの横幅を揃えて読みやすくします */
+}
+
+/* ==========================================
+   9. フッター（アバターとお名前）のスタイル
+   ========================================== */
+.foot {
+  margin-top: 15px;
+  padding: 10px 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.foot .ln {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champ-2), transparent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.brand .ava {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--champ);
+  box-shadow: 0 0 0 3px var(--ivory), 0 2px 8px rgba(131, 76, 88, 0.15);
+}
+
+.brand .nm {
+  font-family: "Noto Serif JP", serif;
+  color: var(--rose-deep);
+  font-size: 0.93rem; /* 14px相当 */
+  letter-spacing: .18em;
+}
+
+.brand .nm .hh {
+  color: var(--rose);
+  letter-spacing: 0;
+  margin: 0 1px;
+}
+
+/* ==========================================
+   10. レスポンシブ用メディアクエリ（画面幅に応じた調整）
+   ========================================= */
+
+/* タブレット・スマートフォンサイズ（幅 768px 以下） */
+@media (max-width: 768px) {
+  body {
+    padding: 30px 10px; /* 全体の余白を少し縮めます */
+  }
+  
+  .app-container {
+    gap: 24px; /* カード同士の間隔を少し狭めます */
+  }
+  
+  .page-card {
+    padding: 16px; /* カード内部の余白を縮めます */
+  }
+  
+  .frame {
+    inset: 8px; /* 金枠の位置を微調整します */
+  }
+  
+  .cnr {
+    width: 24px;
+    height: 24px;
+    top: 5px; left: 5px;
+  }
+  .cnr.tr { right: 5px; }
+  .cnr.bl { bottom: 5px; }
+  .cnr.br { bottom: 5px; right: 5px; }
+  
+  .hero {
+    padding: 24px 15px 28px;
+  }
+  
+  .hero .htitle {
+    font-size: 1.87rem; /* パソコン時の 38px(2.53rem) から 28px 相当に縮小します */
+  }
+  
+  .body {
+    padding: 16px 10px;
+  }
+  
+  /* 避けたほうが良いことの選択肢を3列から2列に変更して、スマホで押しやすくします */
+  .chips {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+/* 極小スマートフォンサイズ（幅 480px 以下） */
+@media (max-width: 480px) {
+  .hero .htitle {
+    font-size: 1.53rem; /* さらに小さなスマホ用にタイトルサイズを 23px 相当に調整 */
+  }
+  
+  .hero .eyebrow {
+    font-size: 0.6rem; /* 9px相当 */
+    letter-spacing: .3em;
+  }
+  
+  .sec h2 {
+    font-size: 1.07rem; /* 16px相当 */
+  }
+  
+  .sec p {
+    font-size: 0.87rem; /* 13px相当 */
+  }
+  
+  .chips {
+    grid-template-columns: 1fr 1fr; /* 2列を維持 */
+  }
+  
+  /* 天中殺グループ一覧カードの配置調整 */
+  .card {
+    gap: 12px;
+    padding: 14px 0;
+  }
+  
+  .medal {
+    width: 50px;
+    height: 50px; /* 丸いバッジを少しコンパクトに */
+  }
+  
+  .medal span {
+    font-size: 1.07rem; /* 16px相当 */
+  }
+  
+  .card .ctitle {
+    font-size: 0.93rem; /* 14px相当 */
+  }
+  
+  .card .row {
+    flex-direction: column; /* 横並びから縦並びに変更して重なりを防ぎます */
+    gap: 2px;
+  }
+  
+  .card .row .lab {
+    width: auto;
+    margin-bottom: 1px;
+  }
+  
+  .font-size-selector {
+    padding: 6px 10px;
+  }
+  
+  .selector-label {
+    display: none; /* スマホ画面の広さを確保するため、「文字サイズ：」のラベルを非表示にします */
+  }
+}
+</style>
+</head>
+<body>
+
+  <!-- ==========================================
+       文字サイズ変更ボタン（画面右上に固定表示）
+       ========================================== -->
+  <div class="font-size-selector" aria-label="文字の大きさを変更">
+    <span class="selector-label">文字サイズ：</span>
+    <button id="btn-small" class="size-btn" aria-label="文字サイズ小">A</button>
+    <button id="btn-medium" class="size-btn active" aria-label="文字サイズ中">A</button>
+    <button id="btn-large" class="size-btn" aria-label="文字サイズ大">A</button>
+  </div>
+
+  <!-- 全体を包むメインコンテナ -->
+  <div class="app-container">
+
+    <!-- ==========================================
+         カード1：天中殺の過ごし方（元の1枚目）
+         ========================================== -->
+    <section class="page-card">
+      <div class="frame"></div>
+      
+      <!-- 四隅の美しい角飾り（SVG） -->
+      <svg class="cnr tl" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+        <path d="M2 26 A24 24 0 0 1 26 2" stroke-width="0.8"/>
+        <path d="M2 18 A16 16 0 0 1 18 2" stroke-width="0.7" opacity=".8"/>
+        <circle cx="3.4" cy="3.4" r="1.6" fill="currentColor" stroke="none"/>
+        <path d="M9 4l.7 1.7 1.8.1-1.4 1.2.5 1.8L9 9.1 7.4 10l.5-1.8L6.5 6l1.8-.1z" fill="currentColor" stroke="none" opacity=".9"/>
+      </svg>
+      
+      <svg class="cnr tr" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+        <path d="M2 26 A24 24 0 0 1 26 2" stroke-width="0.8"/>
+        <path d="M2 18 A16 16 0 0 1 18 2" stroke-width="0.7" opacity=".8"/>
+        <circle cx="3.4" cy="3.4" r="1.6" fill="currentColor" stroke="none"/>
+        <path d="M9 4l.7 1.7 1.8.1-1.4 1.2.5 1.8L9 9.1 7.4 10l.5-1.8L6.5 6l1.8-.1z" fill="currentColor" stroke="none" opacity=".9"/>
+      </svg>
+      
+      <svg class="cnr bl" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+        <path d="M2 26 A24 24 0 0 1 26 2" stroke-width="0.8"/>
+        <path d="M2 18 A16 16 0 0 1 18 2" stroke-width="0.7" opacity=".8"/>
+        <circle cx="3.4" cy="3.4" r="1.6" fill="currentColor" stroke="none"/>
+        <path d="M9 4l.7 1.7 1.8.1-1.4 1.2.5 1.8L9 9.1 7.4 10l.5-1.8L6.5 6l1.8-.1z" fill="currentColor" stroke="none" opacity=".9"/>
+      </svg>
+      
+      <svg class="cnr br" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+        <path d="M2 26 A24 24 0 0 1 26 2" stroke-width="0.8"/>
+        <path d="M2 18 A16 16 0 0 1 18 2" stroke-width="0.7" opacity=".8"/>
+        <circle cx="3.4" cy="3.4" r="1.6" fill="currentColor" stroke="none"/>
+        <path d="M9 4l.7 1.7 1.8.1-1.4 1.2.5 1.8L9 9.1 7.4 10l.5-1.8L6.5 6l1.8-.1z" fill="currentColor" stroke="none" opacity=".9"/>
+      </svg>
+
+      <div class="inner">
+        <!-- カード上部ヘッダー（ヒーローエリア） -->
+        <div class="hero">
+          <!-- 紋章デザイン（SVG） -->
+          <svg class="crest" width="58" height="58" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="#D8BE8E" stroke-width="1"/>
+            <circle cx="32" cy="32" r="24.5" fill="none" stroke="#EFDBB0" stroke-width="0.7"/>
+            <path d="M32 5l1.1 2.7 2.9.2-2.2 1.9.7 2.8L32 13.9l-2.5 1.5.7-2.8-2.2-1.9 2.9-.2z" fill="#EFDBB0"/>
+            <text x="32" y="42" text-anchor="middle" font-family="'Noto Serif JP', serif" font-size="27" font-weight="900" fill="#EFDBB0">K</text>
+            <g fill="#D8BE8E"><circle cx="14" cy="48" r="1.2"/><circle cx="50" cy="48" r="1.2"/></g>
+            <path d="M20 50c4 4 20 4 24 0" fill="none" stroke="#D8BE8E" stroke-width="0.7" opacity=".8"/>
+          </svg>
+          <div class="eyebrow">ASTROLOGIE &nbsp;·&nbsp; MAISON KANA</div>
+          <h1 class="htitle">天中殺の<span class="g">過ごし方</span></h1>
+          <div class="hr-rule"><span class="ln"></span><span class="dia"></span><span class="ln r"></span></div>
+          <div class="hr-sub">La pause du destin &mdash; 運勢のお休みと、上手な充電</div>
+        </div>
+
+        <!-- 本文（ボディ） -->
+        <div class="body">
+          <div class="sec">
+            <h2><span class="mk">✦</span>《 天中殺とは？ 》</h2>
+            <div class="uline"></div>
+            <p>運勢のお休みと言える期間のことで、誰にでも 12年に2年間、12か月に2か月、天中殺の期間があります。また、年と月の天中殺以外にも、長い人生の中での大きな天中殺や、その人の宿命そのものによるもの（宿命中殺）もあります。</p>
+            <p class="note">※ 詳しく知りたい方は個人セッションを ☺</p>
+          </div>
+
+          <div class="sec">
+            <h2><span class="mk">✦</span>《 避けたほうが良いこと 》</h2>
+            <div class="uline"></div>
+            <p>天中殺の時に始めたことは、のちに不安定になりやすいのが特徴。人生においての大きな転機となるようなことは、避けたほうが良いでしょう。</p>
+            <div class="eg-label">&mdash; 例えば &mdash;</div>
+            <div class="chips">
+              <div class="chip"><span class="dia"></span>結婚</div>
+              <div class="chip"><span class="dia"></span>引越</div>
+              <div class="chip"><span class="dia"></span>家を建てる</div>
+              <div class="chip"><span class="dia"></span>転職</div>
+              <div class="chip"><span class="dia"></span>起業</div>
+              <div class="chip"><span class="dia"></span>離婚</div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h2><span class="mk">✦</span>《 こんな風に過ごそう 》</h2>
+            <div class="uline"></div>
+            <p>運勢のお休み期間なので、エネルギーを外に出すよりも蓄える時期と考え、受け身や現状維持で過ごすことがおススメです。新しいことを始めたり大きな決断をするよりも、次の10年を輝かせるため、しっかりと充電しましょう！</p>
+            <div class="restwrap">
+              <!-- 月マークとスリープマークのイラスト（SVG） -->
+              <svg class="rest" viewBox="0 0 122 80" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="61" cy="44" r="27" fill="none" stroke="#D8BE8E" stroke-width="0.7" opacity=".5"/>
+                <path d="M70 28a19 19 0 1 0 13 26 15 15 0 0 1-13-26z" fill="#8E5663" stroke="#BE9A57" stroke-width="1.2"/>
+                <path d="M59 42c1.5 1.5 3.8 1.5 5.3 0M65 48c1.3 1.3 3.4 1.3 4.7 0" stroke="#EFDBB0" stroke-width="1" stroke-linecap="round" fill="none" opacity=".9"/>
+                <g fill="#B76E79">
+                  <text x="86" y="26" font-family="'Noto Serif JP', serif" font-size="12" opacity=".95">z</text>
+                  <text x="94" y="18" font-family="'Noto Serif JP', serif" font-size="9.5" opacity=".75">z</text>
+                  <text x="100" y="12" font-family="'Noto Serif JP', serif" font-size="7" opacity=".6">z</text>
+                </g>
+                <g fill="#BE9A57"><circle cx="28" cy="22" r="1.3"/><circle cx="94" cy="58" r="1.2"/><circle cx="22" cy="56" r="1"/></g>
+              </svg>
+            </div>
+            <p>天中殺だからと言って、怖がるものではありません。人間も寝ないと大変なことになってしまいますよね。運勢にも、お休みが必要なのです。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         カード2：天中殺の時期（元の2枚目）
+         ========================================== -->
+    <section class="page-card">
+      <div class="frame"></div>
+      
+      <!-- 四隅の美しい角飾り（SVG） -->
+      <svg class="cnr tl" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+        <path d="M2 26 A24 24 0 0 1 26 2" stroke-width="0.8"/>
+        <path d="M2 18 A16 16 0 0 1 18 2" stroke-width="0.7" opacity=".8"/>
+        <circle cx="3.4" cy="3.4" r="1.6" fill="currentColor" stroke="none"/>
+        <path d="M9 4l.7 1.7 1.8.1-1.4 1.2.5 1.8L9 9.1 7.4 10l.5-1.8L6.5 6l1.8-.1z" fill="currentColor" stroke="none" opacity=".9"/>
+      </svg>
+      
+      <svg class="cnr tr" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+        <path d="M2 26 A24 24 0 0 1 26 2" stroke-width="0.8"/>
+        <path d="M2 18 A16 16 0 0 1 18 2" stroke-width="0.7" opacity=".8"/>
+        <circle cx="3.4" cy="3.4" r="1.6" fill="currentColor" stroke="none"/>
+        <path d="M9 4l.7 1.7 1.8.1-1.4 1.2.5 1.8L9 9.1 7.4 10l.5-1.8L6.5 6l1.8-.1z" fill="currentColor" stroke="none" opacity=".9"/>
+      </svg>
+      
+      <svg class="cnr bl" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+        <path d="M2 26 A24 24 0 0 1 26 2" stroke-width="0.8"/>
+        <path d="M2 18 A16 16 0 0 1 18 2" stroke-width="0.7" opacity=".8"/>
+        <circle cx="3.4" cy="3.4" r="1.6" fill="currentColor" stroke="none"/>
+        <path d="M9 4l.7 1.7 1.8.1-1.4 1.2.5 1.8L9 9.1 7.4 10l.5-1.8L6.5 6l1.8-.1z" fill="currentColor" stroke="none" opacity=".9"/>
+      </svg>
+      
+      <svg class="cnr br" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+        <path d="M2 26 A24 24 0 0 1 26 2" stroke-width="0.8"/>
+        <path d="M2 18 A16 16 0 0 1 18 2" stroke-width="0.7" opacity=".8"/>
+        <circle cx="3.4" cy="3.4" r="1.6" fill="currentColor" stroke="none"/>
+        <path d="M9 4l.7 1.7 1.8.1-1.4 1.2.5 1.8L9 9.1 7.4 10l.5-1.8L6.5 6l1.8-.1z" fill="currentColor" stroke="none" opacity=".9"/>
+      </svg>
+
+      <div class="inner">
+        <!-- カード上部ヘッダー（ヒーローエリア） -->
+        <div class="hero">
+          <!-- 紋章デザイン（SVG） -->
+          <svg class="crest" width="58" height="58" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="#D8BE8E" stroke-width="1"/>
+            <circle cx="32" cy="32" r="24.5" fill="none" stroke="#EFDBB0" stroke-width="0.7"/>
+            <path d="M32 5l1.1 2.7 2.9.2-2.2 1.9.7 2.8L32 13.9l-2.5 1.5.7-2.8-2.2-1.9 2.9-.2z" fill="#EFDBB0"/>
+            <text x="32" y="42" text-anchor="middle" font-family="'Noto Serif JP', serif" font-size="27" font-weight="900" fill="#EFDBB0">K</text>
+            <g fill="#D8BE8E"><circle cx="14" cy="48" r="1.2"/><circle cx="50" cy="48" r="1.2"/></g>
+            <path d="M20 50c4 4 20 4 24 0" fill="none" stroke="#D8BE8E" stroke-width="0.7" opacity=".8"/>
+          </svg>
+          <div class="eyebrow">ASTROLOGIE &nbsp;·&nbsp; MAISON KANA</div>
+          <h2 class="htitle">天中殺の<span class="g">時期</span></h2>
+          <div class="hr-rule"><span class="ln"></span><span class="dia"></span><span class="ln r"></span></div>
+          <div class="hr-sub">Le calendrier &mdash; あなたの干支グループで知る</div>
+        </div>
+
+        <!-- 本文（干支グループごとのリスト） -->
+        <div class="body">
+          <div class="cards">
+            <!-- 戌亥 -->
+            <div class="card">
+              <div class="medal"><span>戌亥</span></div>
+              <div class="info">
+                <div class="ctitle"><span class="st">✦</span>戌亥天中殺</div>
+                <div class="row"><span class="lab">年の天中殺</span><span>2030/2/4 〜 2032/2/3</span></div>
+                <div class="row"><span class="lab">月の天中殺（毎年）</span><span>10/8 〜 12/7 頃</span></div>
+              </div>
+            </div>
+            
+            <!-- 申酉 -->
+            <div class="card">
+              <div class="medal"><span>申酉</span></div>
+              <div class="info">
+                <div class="ctitle"><span class="st">✦</span>申酉天中殺</div>
+                <div class="row"><span class="lab">年の天中殺</span><span>2028/2/4 〜 2030/2/3</span></div>
+                <div class="row"><span class="lab">月の天中殺（毎年）</span><span>8/8 〜 10/8 頃</span></div>
+              </div>
+            </div>
+            
+            <!-- 午未 -->
+            <div class="card">
+              <div class="medal"><span>午未</span></div>
+              <div class="info">
+                <div class="ctitle"><span class="st">✦</span>午未天中殺</div>
+                <div class="row"><span class="lab">年の天中殺</span><span>2026/2/4 〜 2028/2/3</span></div>
+                <div class="row"><span class="lab">月の天中殺（毎年）</span><span>6/6 〜 8/8 頃</span></div>
+              </div>
+            </div>
+            
+            <!-- 辰巳 -->
+            <div class="card">
+              <div class="medal"><span>辰巳</span></div>
+              <div class="info">
+                <div class="ctitle"><span class="st">✦</span>辰巳天中殺</div>
+                <div class="row"><span class="lab">年の天中殺</span><span>2024/2/4 〜 2026/2/3</span></div>
+                <div class="row"><span class="lab">月の天中殺（毎年）</span><span>4/5 〜 6/6 頃</span></div>
+              </div>
+            </div>
+            
+            <!-- 寅卯 -->
+            <div class="card">
+              <div class="medal"><span>寅卯</span></div>
+              <div class="info">
+                <div class="ctitle"><span class="st">✦</span>寅卯天中殺</div>
+                <div class="row"><span class="lab">年の天中殺</span><span>2022/2/4 〜 2024/2/3</span></div>
+                <div class="row"><span class="lab">月の天中殺（毎年）</span><span>立春(2/4) 〜 4/5 頃</span></div>
+              </div>
+            </div>
+            
+            <!-- 子丑 -->
+            <div class="card">
+              <div class="medal"><span>子丑</span></div>
+              <div class="info">
+                <div class="ctitle"><span class="st">✦</span>子丑天中殺</div>
+                <div class="row"><span class="lab">年の天中殺</span><span>2020/2/4 〜 2022/2/3</span></div>
+                <div class="row"><span class="lab">月の天中殺（毎年）</span><span>12/7 〜 翌節分(2/3) 頃</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             統合されたフッター（全体の最下部に1つ配置）
+             ========================================== -->
+        <footer class="foot">
+          <div class="ln"></div>
+          <div class="brand">
+            <img class="ava" src="image.png" alt="マダムKANAのアバター">
+            <div class="nm">マダム<span class="hh"> ♡ </span>KANA</div>
+          </div>
+          <div class="ln"></div>
+        </footer>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==========================================
+       11. 文字サイズを切り替えるJavaScript
+       ========================================== -->
+  <script>
+    // ページ全体の読み込みが完了した時点で動きます
+    document.addEventListener('DOMContentLoaded', () => {
+      // <html>タグの要素を取得します
+      const html = document.documentElement;
+      
+      // それぞれの文字サイズ切り替えボタンを取得します
+      const btnSmall = document.getElementById('btn-small');
+      const btnMedium = document.getElementById('btn-medium');
+      const btnLarge = document.getElementById('btn-large');
+      
+      // 切り替え用ボタンをリスト（配列）にまとめます
+      const buttons = [btnSmall, btnMedium, btnLarge];
+
+      /**
+       * 文字サイズクラスを設定し、ボタンのアクティブ状態を更新する関数です
+       * @param {string} sizeClass - html要素に付与する文字サイズ用のクラス名 ('size-small' | 'size-medium' | 'size-large')
+       * @param {HTMLElement} activeButton - クリックされたボタン要素
+       */
+      function setFontSize(sizeClass, activeButton) {
+        // 1. htmlタグに設定されている、文字サイズに関連するクラス名を一度全て削除します
+        html.classList.remove('size-small', 'size-medium', 'size-large');
+        
+        // 2. 新しく選ばれた文字サイズ用クラスを設定します
+        html.classList.add(sizeClass);
+        
+        // 3. 全てのボタンから「active」クラス（現在選ばれている色）を取り除きます
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        // 4. クリックされたボタンにだけ「active」クラスを追加して色を変えます
+        activeButton.classList.add('active');
+      }
+
+      // 各ボタンがクリックされたときに実行する処理を登録します
+      btnSmall.addEventListener('click', () => {
+        setFontSize('size-small', btnSmall);
+      });
+
+      btnMedium.addEventListener('click', () => {
+        setFontSize('size-medium', btnMedium);
+      });
+
+      btnLarge.addEventListener('click', () => {
+        setFontSize('size-large', btnLarge);
+      });
+    });
+  </script>
+</body>
+</html>
